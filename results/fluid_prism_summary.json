@@ -1,0 +1,732 @@
+{
+  "benchmark": "BW-FLUID-PRISM",
+  "method": "OP-22B",
+  "n_disciplines": 6,
+  "n_train_per_disc": 90,
+  "n_cal_per_disc": 40,
+  "n_test_per_disc": 60,
+  "total_unseen_test_cases_per_model": 360,
+  "total_evaluations": 2880,
+  "runtime_seconds": 316.5313448999659,
+  "cloud_spend_usd": 0.0,
+  "live_corruption_max_drift": 0.0,
+  "physics_verification": {
+    "Laval_Nozzle_NormalShock": {
+      "y_hf": 356.76487239142176,
+      "y_coarse": 367.9693045922428,
+      "coarse_err_pct": 3.140564855983965,
+      "conservation_err": 4.406822129991095e-11,
+      "hf_ms": 29.222199984360486,
+      "passed_1e8": true,
+      "diag": {
+        "s_shock": 0.42547773587182464,
+        "M1": 2.0159609845930055,
+        "P1_kPa": 100.4031208209727,
+        "P2_kPa": 457.1679932123945,
+        "mass_global": 4.406822129991095e-11,
+        "bc_err": 1.055541470205844e-15
+      }
+    },
+    "Supersonic_ObliqueShock_Heat": {
+      "y_hf": 215.859902820195,
+      "y_coarse": 254.31269995291933,
+      "coarse_err_pct": 17.81377487450941,
+      "conservation_err": 5.503514637998299e-16,
+      "hf_ms": 2.3637000122107565,
+      "passed_1e8": true,
+      "diag": {
+        "beta_deg": 23.40520017701591,
+        "M2": 3.2815369980252296,
+        "P2_P1": 3.0807053298720826,
+        "chi_bar": 0.0068578929486519885,
+        "Re_x2": 22625706.239260845,
+        "w_turb": 0.9802837787540724
+      }
+    },
+    "NS2D_ChannelStep_Shear": {
+      "y_hf": 0.012485241719990369,
+      "y_coarse": 0.009893750086972838,
+      "coarse_err_pct": 20.75643941172754,
+      "conservation_err": 5.1514348342607263e-14,
+      "hf_ms": 154.5604999992065,
+      "passed_1e8": true,
+      "diag": {
+        "res_inf": 5.1514348342607263e-14,
+        "div_err": 1.27675647831893e-15,
+        "mass_err": 0.0,
+        "omg_bot_max": 3.6825335665782397,
+        "omg_top_max": 8.460678000126808
+      }
+    },
+    "WaterHammer_Surge_MOC": {
+      "y_hf": 26.702621681487813,
+      "y_coarse": 24.932880520617395,
+      "coarse_err_pct": 6.627593282712498,
+      "conservation_err": 1.977611950020725e-15,
+      "hf_ms": 20.530199981294572,
+      "passed_1e8": true,
+      "diag": {
+        "H_max_m": 272.8366358479867,
+        "H_res_m": 62.988607730468615,
+        "max_compat_err": 1.977611950020725e-15,
+        "max_valve_err": 6.648229786846464e-16
+      }
+    },
+    "NonNewtonian_PipeNetwork_Head": {
+      "y_hf": 26.926326518440447,
+      "y_coarse": 20.910240634949886,
+      "coarse_err_pct": 22.34276509783262,
+      "conservation_err": 3.9679981250534812e-16,
+      "hf_ms": 7.926000049337745,
+      "passed_1e8": true,
+      "diag": {
+        "mass_err": 3.614007241618348e-17,
+        "loop_err": 2.4799988281584256e-16,
+        "edge_err": 3.9679981250534812e-16,
+        "max_drop_m": 11.926326518440447
+      }
+    },
+    "Aeroelastic_Flutter_Speed": {
+      "y_hf": 61.20008026031515,
+      "y_coarse": 105.386783410723,
+      "coarse_err_pct": 72.20040065708946,
+      "conservation_err": 5.603156827405087e-16,
+      "hf_ms": 4.0982000064104795,
+      "passed_1e8": true,
+      "diag": {
+        "k_f": 0.3069899409161905,
+        "omega_f_rads": 34.159652769418656,
+        "eig_err": 5.094373658552478e-16,
+        "g_err": 5.603156827405087e-16
+      }
+    }
+  },
+  "macro_leaderboard": {
+    "BW_FLUID_PRISM": {
+      "macro_nrmse": 0.0942610849509055,
+      "macro_mape_pct": 3.2155291377791695,
+      "pooled_p95_pct": 23.570951893935735,
+      "global_safe_cov_pct": 96.38888888888889,
+      "macro_over_design_pct": 7.26172284711089,
+      "macro_safe_gap_pct": 8.01119322205637,
+      "macro_mean_viol_pct": 0.13258109358635958
+    },
+    "Abl_NoConformalSafety": {
+      "macro_nrmse": 0.0942610849509055,
+      "macro_mape_pct": 3.2155291377791695,
+      "pooled_p95_pct": 23.570951893935735,
+      "global_safe_cov_pct": 49.166666666666664,
+      "macro_over_design_pct": 0.0,
+      "macro_safe_gap_pct": 3.2155291377791695,
+      "macro_mean_viol_pct": 1.4231822226763338
+    },
+    "Abl_NoPhysicsAnchor": {
+      "macro_nrmse": 0.16515782602679713,
+      "macro_mape_pct": 6.556039911034553,
+      "pooled_p95_pct": 26.975998741882435,
+      "global_safe_cov_pct": 94.72222222222221,
+      "macro_over_design_pct": 12.67550185495403,
+      "macro_safe_gap_pct": 14.553913149372796,
+      "macro_mean_viol_pct": 0.3034742927056475
+    },
+    "GPR_Mat52": {
+      "macro_nrmse": 0.150587049050108,
+      "macro_mape_pct": 6.54338743832367,
+      "pooled_p95_pct": 31.147555206449823,
+      "global_safe_cov_pct": 93.33333333333333,
+      "macro_over_design_pct": 10.609971165233295,
+      "macro_safe_gap_pct": 12.766824019707448,
+      "macro_mean_viol_pct": 0.4632880653195047
+    },
+    "CatBoost_Direct": {
+      "macro_nrmse": 0.3939767549121474,
+      "macro_mape_pct": 18.807567718542515,
+      "pooled_p95_pct": 56.49319120431723,
+      "global_safe_cov_pct": 94.72222222222221,
+      "macro_over_design_pct": 31.96720560633314,
+      "macro_safe_gap_pct": 43.496911450127584,
+      "macro_mean_viol_pct": 1.2001572689835067
+    },
+    "LightGBM_Direct": {
+      "macro_nrmse": 0.41563979164843395,
+      "macro_mape_pct": 20.422585672301896,
+      "pooled_p95_pct": 67.17056506515512,
+      "global_safe_cov_pct": 93.05555555555556,
+      "macro_over_design_pct": 39.22904781412239,
+      "macro_safe_gap_pct": 50.0069309520793,
+      "macro_mean_viol_pct": 1.1819037179431975
+    },
+    "MLP_Direct": {
+      "macro_nrmse": 0.9391359573874475,
+      "macro_mape_pct": 41.61559102307928,
+      "pooled_p95_pct": 121.74830653759538,
+      "global_safe_cov_pct": 92.22222222222223,
+      "macro_over_design_pct": 88.45570177677317,
+      "macro_safe_gap_pct": 115.74751080844638,
+      "macro_mean_viol_pct": 1.4497409489235302
+    },
+    "Coarse_Fluid_Only": {
+      "macro_nrmse": 0.7067906563690564,
+      "macro_mape_pct": 27.35296781221856,
+      "pooled_p95_pct": 79.44854216162092,
+      "global_safe_cov_pct": 91.11111111111111,
+      "macro_over_design_pct": 60.24798719369504,
+      "macro_safe_gap_pct": 41.60721494826432,
+      "macro_mean_viol_pct": 1.3345237963708467
+    }
+  },
+  "per_discipline": {
+    "Laval_Nozzle_NormalShock": {
+      "BW_FLUID_PRISM": {
+        "nrmse": 0.0018846815836648164,
+        "mape_pct": 0.02632696148198503,
+        "p95_pct": 0.08489717370913202,
+        "safe_cov_pct": 100.0,
+        "over_design_pct": 0.10667698188405485,
+        "safe_gap_pct": 0.10394845919290503,
+        "mean_viol_pct": 0.0
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.0018846815836648164,
+        "mape_pct": 0.02632696148198503,
+        "p95_pct": 0.08489717370913202,
+        "safe_cov_pct": 36.666666666666664,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 0.02632696148198503,
+        "mean_viol_pct": 0.014526017632576781
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.017780724484051293,
+        "mape_pct": 0.3345996741595603,
+        "p95_pct": 1.2756513256214197,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 1.6816542502413445,
+        "safe_gap_pct": 1.6367935186327922,
+        "mean_viol_pct": 0.012606874917046063
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.01792037781441831,
+        "mape_pct": 0.33386898822678857,
+        "p95_pct": 1.1590968645834276,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 1.1460693234275001,
+        "safe_gap_pct": 1.0919249662239996,
+        "mean_viol_pct": 0.00834469613667015
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.13744778336512187,
+        "mape_pct": 3.8525443366135845,
+        "p95_pct": 10.565329479432737,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 8.888695593624018,
+        "safe_gap_pct": 8.833254197649849,
+        "mean_viol_pct": 0.04195121465252397
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.17536448494617654,
+        "mape_pct": 5.074155026529411,
+        "p95_pct": 14.61338552898189,
+        "safe_cov_pct": 95.0,
+        "over_design_pct": 12.638651324629935,
+        "safe_gap_pct": 11.998708592871463,
+        "mean_viol_pct": 0.149577475121351
+      },
+      "MLP_Direct": {
+        "nrmse": 1.299234281196149,
+        "mape_pct": 34.75840200438537,
+        "p95_pct": 87.80570246517871,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 105.23809966096749,
+        "safe_gap_pct": 132.30761251169548,
+        "mean_viol_pct": 0.39913998102495174
+      },
+      "Coarse_Fluid_Only": {
+        "nrmse": 0.19919552694643794,
+        "mape_pct": 4.96647296832939,
+        "p95_pct": 12.236311346130977,
+        "safe_cov_pct": 100.0,
+        "over_design_pct": 7.838631205785053,
+        "safe_gap_pct": 13.194407674036787,
+        "mean_viol_pct": 0.0
+      }
+    },
+    "Supersonic_ObliqueShock_Heat": {
+      "BW_FLUID_PRISM": {
+        "nrmse": 0.004794242483109865,
+        "mape_pct": 0.2585219219931959,
+        "p95_pct": 0.6597763437130855,
+        "safe_cov_pct": 100.0,
+        "over_design_pct": 0.9507658071172144,
+        "safe_gap_pct": 0.8615766721227158,
+        "mean_viol_pct": 0.0
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.004794242483109865,
+        "mape_pct": 0.2585219219931959,
+        "p95_pct": 0.6597763437130855,
+        "safe_cov_pct": 43.333333333333336,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 0.2585219219931959,
+        "mean_viol_pct": 0.17323380271578231
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.08566286697521819,
+        "mape_pct": 4.800655063636805,
+        "p95_pct": 11.634625044082563,
+        "safe_cov_pct": 93.33333333333333,
+        "over_design_pct": 8.45778456988584,
+        "safe_gap_pct": 8.92249925490021,
+        "mean_viol_pct": 0.12112639467827804
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.08624381423966757,
+        "mape_pct": 4.75741764660178,
+        "p95_pct": 11.527811399194361,
+        "safe_cov_pct": 90.0,
+        "over_design_pct": 7.579086218992599,
+        "safe_gap_pct": 8.069551167975227,
+        "mean_viol_pct": 0.11131812896872677
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.27340124467057497,
+        "mape_pct": 21.154566172578296,
+        "p95_pct": 53.021489117214195,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 47.121551386248456,
+        "safe_gap_pct": 55.10101878025127,
+        "mean_viol_pct": 0.3354327513318023
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.268506106669814,
+        "mape_pct": 22.243896358856574,
+        "p95_pct": 67.73685424280698,
+        "safe_cov_pct": 100.0,
+        "over_design_pct": 76.00549135890543,
+        "safe_gap_pct": 83.60181189689207,
+        "mean_viol_pct": 0.0
+      },
+      "MLP_Direct": {
+        "nrmse": 1.3961399970466013,
+        "mape_pct": 75.50480721392472,
+        "p95_pct": 297.829872099909,
+        "safe_cov_pct": 90.0,
+        "over_design_pct": 141.61343583545363,
+        "safe_gap_pct": 239.5530923317216,
+        "mean_viol_pct": 1.6727355807546413
+      },
+      "Coarse_Fluid_Only": {
+        "nrmse": 0.2878236077616802,
+        "mape_pct": 19.01103672807026,
+        "p95_pct": 68.34990469229469,
+        "safe_cov_pct": 100.0,
+        "over_design_pct": 31.623486528548263,
+        "safe_gap_pct": 51.379137061084755,
+        "mean_viol_pct": 0.0
+      }
+    },
+    "NS2D_ChannelStep_Shear": {
+      "BW_FLUID_PRISM": {
+        "nrmse": 0.396877960894867,
+        "mape_pct": 15.659533316342639,
+        "p95_pct": 40.663263608446655,
+        "safe_cov_pct": 93.33333333333333,
+        "over_design_pct": 34.64568589882367,
+        "safe_gap_pct": 38.093762026101906,
+        "mean_viol_pct": 0.578374337648491
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.396877960894867,
+        "mape_pct": 15.659533316342639,
+        "p95_pct": 40.663263608446655,
+        "safe_cov_pct": 53.333333333333336,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 15.659533316342639,
+        "mean_viol_pct": 7.021317602478342
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.5001064976660649,
+        "mape_pct": 24.516652845989757,
+        "p95_pct": 56.57390190562926,
+        "safe_cov_pct": 90.0,
+        "over_design_pct": 44.750711352493155,
+        "safe_gap_pct": 54.267483857259776,
+        "mean_viol_pct": 1.2863286851788391
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.43167446609458165,
+        "mape_pct": 24.786682292343535,
+        "p95_pct": 53.85385192075637,
+        "safe_cov_pct": 81.66666666666667,
+        "over_design_pct": 32.71324215795472,
+        "safe_gap_pct": 42.994242806490185,
+        "mean_viol_pct": 2.402168189203846
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.6884859682085943,
+        "mape_pct": 53.65897200974437,
+        "p95_pct": 177.3436005253136,
+        "safe_cov_pct": 88.33333333333333,
+        "over_design_pct": 64.56361259519713,
+        "safe_gap_pct": 117.64212177479678,
+        "mean_viol_pct": 3.0067821442798235
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.7209293120299166,
+        "mape_pct": 50.93131021007482,
+        "p95_pct": 187.9520697513072,
+        "safe_cov_pct": 88.33333333333333,
+        "over_design_pct": 68.10097559185503,
+        "safe_gap_pct": 112.17548127701569,
+        "mean_viol_pct": 3.8755985935758797
+      },
+      "MLP_Direct": {
+        "nrmse": 0.6293137931851522,
+        "mape_pct": 38.0332722122142,
+        "p95_pct": 83.63522707945803,
+        "safe_cov_pct": 86.66666666666667,
+        "over_design_pct": 82.27322522952673,
+        "safe_gap_pct": 102.71317567479541,
+        "mean_viol_pct": 2.4096729314953933
+      },
+      "Coarse_Fluid_Only": {
+        "nrmse": 0.5162202661832811,
+        "mape_pct": 26.626340428581695,
+        "p95_pct": 62.74238593730968,
+        "safe_cov_pct": 91.66666666666666,
+        "over_design_pct": 130.86225232473686,
+        "safe_gap_pct": 95.46473926805959,
+        "mean_viol_pct": 1.8989013600287294
+      }
+    },
+    "WaterHammer_Surge_MOC": {
+      "BW_FLUID_PRISM": {
+        "nrmse": 0.05272163395111418,
+        "mape_pct": 1.3400063528990318,
+        "p95_pct": 3.7041120836100743,
+        "safe_cov_pct": 100.0,
+        "over_design_pct": 4.322401492875895,
+        "safe_gap_pct": 5.009869680290782,
+        "mean_viol_pct": 0.0
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.05272163395111418,
+        "mape_pct": 1.3400063528990318,
+        "p95_pct": 3.7041120836100743,
+        "safe_cov_pct": 68.33333333333333,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 1.3400063528990318,
+        "mean_viol_pct": 0.3422859172363607
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.18425768151981112,
+        "mape_pct": 4.736762422624067,
+        "p95_pct": 13.997733850011118,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 10.066926842172025,
+        "safe_gap_pct": 11.57055250488323,
+        "mean_viol_pct": 0.23485754137255416
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.17250231776795422,
+        "mape_pct": 4.897111496600108,
+        "p95_pct": 13.241802210946663,
+        "safe_cov_pct": 95.0,
+        "over_design_pct": 11.761181572003695,
+        "safe_gap_pct": 13.972783392870625,
+        "mean_viol_pct": 0.1257717832906644
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.3098582991652798,
+        "mape_pct": 8.607770529940211,
+        "p95_pct": 19.10573758012495,
+        "safe_cov_pct": 95.0,
+        "over_design_pct": 16.45949648388725,
+        "safe_gap_pct": 18.380167593182996,
+        "mean_viol_pct": 0.36711252657595794
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.3298889289321026,
+        "mape_pct": 9.332255061846833,
+        "p95_pct": 21.838464297379662,
+        "safe_cov_pct": 90.0,
+        "over_design_pct": 17.125772577219028,
+        "safe_gap_pct": 17.710522802484594,
+        "mean_viol_pct": 0.4175477552547933
+      },
+      "MLP_Direct": {
+        "nrmse": 0.8287136019217545,
+        "mape_pct": 25.009149716196237,
+        "p95_pct": 66.67681555621053,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 84.17373568712475,
+        "safe_gap_pct": 93.61927492023196,
+        "mean_viol_pct": 0.07097428417749717
+      },
+      "Coarse_Fluid_Only": {
+        "nrmse": 0.5529299834188321,
+        "mape_pct": 12.837116264280862,
+        "p95_pct": 32.502313351129146,
+        "safe_cov_pct": 93.33333333333333,
+        "over_design_pct": 44.59019493480121,
+        "safe_gap_pct": 28.975598567880706,
+        "mean_viol_pct": 1.1834185624868125
+      }
+    },
+    "NonNewtonian_PipeNetwork_Head": {
+      "BW_FLUID_PRISM": {
+        "nrmse": 0.0842140348209312,
+        "mape_pct": 1.0573929265989412,
+        "p95_pct": 5.448021873701414,
+        "safe_cov_pct": 90.0,
+        "over_design_pct": 1.5513397247505463,
+        "safe_gap_pct": 1.6677538999098234,
+        "mean_viol_pct": 0.21348674103018866
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.0842140348209312,
+        "mape_pct": 1.0573929265989412,
+        "p95_pct": 5.448021873701414,
+        "safe_cov_pct": 36.666666666666664,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 1.0573929265989412,
+        "mean_viol_pct": 0.6805388022520387
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.13118934713950628,
+        "mape_pct": 1.8558739552302164,
+        "p95_pct": 5.376440722050175,
+        "safe_cov_pct": 95.0,
+        "over_design_pct": 4.842687700959196,
+        "safe_gap_pct": 5.036216635018123,
+        "mean_viol_pct": 0.11212138280459526
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.13311389514408611,
+        "mape_pct": 1.869497488780205,
+        "p95_pct": 5.28581863319337,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 4.540122219193569,
+        "safe_gap_pct": 4.6813931887870925,
+        "mean_viol_pct": 0.08114741768726427
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.614914741850561,
+        "mape_pct": 11.076167586724841,
+        "p95_pct": 30.607329235778515,
+        "safe_cov_pct": 95.0,
+        "over_design_pct": 27.53141334413165,
+        "safe_gap_pct": 31.764795705685067,
+        "mean_viol_pct": 1.0219617804386532
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.6282326306540933,
+        "mape_pct": 16.867079871918598,
+        "p95_pct": 66.48026379363702,
+        "safe_cov_pct": 95.0,
+        "over_design_pct": 35.175108397316045,
+        "safe_gap_pct": 47.05124574604414,
+        "mean_viol_pct": 0.6753133438593537
+      },
+      "MLP_Direct": {
+        "nrmse": 0.5556767076988774,
+        "mape_pct": 27.16057945150714,
+        "p95_pct": 79.6237233239225,
+        "safe_cov_pct": 95.0,
+        "over_design_pct": 70.67098198136236,
+        "safe_gap_pct": 81.40397397785067,
+        "mean_viol_pct": 0.3384615258515301
+      },
+      "Coarse_Fluid_Only": {
+        "nrmse": 0.9208538524169777,
+        "mape_pct": 34.05922355834716,
+        "p95_pct": 57.19508971833351,
+        "safe_cov_pct": 78.33333333333333,
+        "over_design_pct": 95.92870296949289,
+        "safe_gap_pct": 37.78158012966056,
+        "mean_viol_pct": 2.585477902920729
+      }
+    },
+    "Aeroelastic_Flutter_Speed": {
+      "BW_FLUID_PRISM": {
+        "nrmse": 0.02507395597174587,
+        "mape_pct": 0.9513933473592279,
+        "p95_pct": 2.354744033430508,
+        "safe_cov_pct": 95.0,
+        "over_design_pct": 1.9934671772139514,
+        "safe_gap_pct": 2.330248594720085,
+        "mean_viol_pct": 0.00362548283947783
+      },
+      "Abl_NoConformalSafety": {
+        "nrmse": 0.02507395597174587,
+        "mape_pct": 0.9513933473592279,
+        "p95_pct": 2.354744033430508,
+        "safe_cov_pct": 56.666666666666664,
+        "over_design_pct": 0.0,
+        "safe_gap_pct": 0.9513933473592279,
+        "mean_viol_pct": 0.3071911937429046
+      },
+      "Abl_NoPhysicsAnchor": {
+        "nrmse": 0.071949838376131,
+        "mape_pct": 3.0916955045669057,
+        "p95_pct": 6.950563351153964,
+        "safe_cov_pct": 96.66666666666667,
+        "over_design_pct": 6.2532464139726285,
+        "safe_gap_pct": 5.889933125542645,
+        "mean_viol_pct": 0.05380487728257284
+      },
+      "GPR_Mat52": {
+        "nrmse": 0.0620674232399402,
+        "mape_pct": 2.6157467173896034,
+        "p95_pct": 7.490604253350765,
+        "safe_cov_pct": 98.33333333333333,
+        "over_design_pct": 5.920125499827673,
+        "safe_gap_pct": 5.791048595897566,
+        "mean_viol_pct": 0.05097817662985707
+      },
+      "CatBoost_Direct": {
+        "nrmse": 0.3397524922127527,
+        "mape_pct": 14.495385675653797,
+        "p95_pct": 57.03821091173279,
+        "safe_cov_pct": 93.33333333333333,
+        "over_design_pct": 27.238464234910335,
+        "safe_gap_pct": 29.26011064919958,
+        "mean_viol_pct": 2.4277031966222804
+      },
+      "LightGBM_Direct": {
+        "nrmse": 0.37091728665850027,
+        "mape_pct": 18.086817504585145,
+        "p95_pct": 53.38344933021645,
+        "safe_cov_pct": 90.0,
+        "over_design_pct": 26.328287634808873,
+        "safe_gap_pct": 27.503815397167862,
+        "mean_viol_pct": 1.9733851398478066
+      },
+      "MLP_Direct": {
+        "nrmse": 0.9257373632761502,
+        "mape_pct": 49.22733554024804,
+        "p95_pct": 122.28156869782578,
+        "safe_cov_pct": 88.33333333333333,
+        "over_design_pct": 46.76473226620411,
+        "safe_gap_pct": 44.88793543438318,
+        "mean_viol_pct": 3.807461390237167
+      },
+      "Coarse_Fluid_Only": {
+        "nrmse": 1.7637207014871297,
+        "mape_pct": 66.61761692570197,
+        "p95_pct": 129.31403046012605,
+        "safe_cov_pct": 83.33333333333334,
+        "over_design_pct": 50.644655198806,
+        "safe_gap_pct": 22.84782698886356,
+        "mean_viol_pct": 2.33934495278881
+      }
+    }
+  },
+  "wilcoxon_360_two_sided": {
+    "Abl_NoPhysicsAnchor": {
+      "p_rel_err": 2.279196972007524e-32,
+      "p_over_design": 6.343426416596634e-49,
+      "p_safe_gap": 1.6237672662256928e-38,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    },
+    "GPR_Mat52": {
+      "p_rel_err": 4.645962322590082e-33,
+      "p_over_design": 5.70879889058358e-38,
+      "p_safe_gap": 1.480504650128175e-31,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    },
+    "CatBoost_Direct": {
+      "p_rel_err": 1.8287481886484648e-48,
+      "p_over_design": 1.1541356077100368e-60,
+      "p_safe_gap": 2.8844368261369234e-54,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    },
+    "LightGBM_Direct": {
+      "p_rel_err": 4.235312546846405e-49,
+      "p_over_design": 1.0100603814666006e-60,
+      "p_safe_gap": 6.908636231903405e-52,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    },
+    "MLP_Direct": {
+      "p_rel_err": 6.471148546330239e-56,
+      "p_over_design": 9.316842023245453e-61,
+      "p_safe_gap": 2.4918411442548438e-58,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    },
+    "Coarse_Fluid_Only": {
+      "p_rel_err": 2.609300711696033e-51,
+      "p_over_design": 9.364402818197837e-61,
+      "p_safe_gap": 6.436954982109686e-57,
+      "prism_better_err": true,
+      "prism_better_od": true,
+      "prism_better_gap": true
+    }
+  },
+  "learned_stack_weights": {
+    "Laval_Nozzle_NormalShock": {
+      "ARD-GPR": 0.9999999999999998,
+      "Iso-GPR": 1.2490009027033009e-16,
+      "LightGBM": 7.392643465704688e-19,
+      "CatBoost": 0.0,
+      "Ridge": 1.0914008789732023e-17,
+      "Const-Prior": 0.0
+    },
+    "Supersonic_ObliqueShock_Heat": {
+      "ARD-GPR": 3.8857805861880454e-16,
+      "Iso-GPR": 0.9999999999999993,
+      "LightGBM": 0.0,
+      "CatBoost": 0.0,
+      "Ridge": 0.0,
+      "Const-Prior": 1.2329062896688117e-16
+    },
+    "NS2D_ChannelStep_Shear": {
+      "ARD-GPR": 0.06070847918930342,
+      "Iso-GPR": 0.3026804480798124,
+      "LightGBM": 3.479440022843394e-17,
+      "CatBoost": 0.6366110727308839,
+      "Ridge": 8.127838101239508e-17,
+      "Const-Prior": 6.077009701325109e-17
+    },
+    "WaterHammer_Surge_MOC": {
+      "ARD-GPR": 0.9999999999999998,
+      "Iso-GPR": 0.0,
+      "LightGBM": 0.0,
+      "CatBoost": 1.0378295592260552e-17,
+      "Ridge": 0.0,
+      "Const-Prior": 1.2113050207435047e-16
+    },
+    "NonNewtonian_PipeNetwork_Head": {
+      "ARD-GPR": 0.9713151731763685,
+      "Iso-GPR": 0.01685064407635171,
+      "LightGBM": 0.0,
+      "CatBoost": 0.0,
+      "Ridge": 0.011834182747279744,
+      "Const-Prior": 2.221054487283506e-18
+    },
+    "Aeroelastic_Flutter_Speed": {
+      "ARD-GPR": 0.8091561246055514,
+      "Iso-GPR": 0.19081629806142714,
+      "LightGBM": 0.0,
+      "CatBoost": 0.0,
+      "Ridge": 1.296870969717378e-17,
+      "Const-Prior": 2.757733302148931e-05
+    }
+  },
+  "conformal_quantiles": {
+    "Laval_Nozzle_NormalShock": 0.0008601695064941683,
+    "Supersonic_ObliqueShock_Heat": 0.008363441354595188,
+    "NS2D_ChannelStep_Shear": 0.3199311138445559,
+    "WaterHammer_Surge_MOC": 0.04171007642800628,
+    "NonNewtonian_PipeNetwork_Head": 0.014521378622754315,
+    "Aeroelastic_Flutter_Speed": 0.018187434156452593
+  }
+}
